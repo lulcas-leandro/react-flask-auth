@@ -10,4 +10,7 @@ def create_app():
     bcrypt.init_app(app)
     cors.init_app(app, resources={r"/*": {"origins": "http://localhost:5173"}})
     
+    from app.auth import auth_bp
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    
     return app

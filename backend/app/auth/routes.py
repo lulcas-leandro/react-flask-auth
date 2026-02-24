@@ -1,0 +1,20 @@
+from flask import request, jsonify
+from app.auth import auth_bp
+from app.models.user import User
+from app.extensions import bcrypt, db
+
+@auth_bp.route('/register', methods=['POST'])
+def register():
+    data = request.get_json()
+    
+    if not data or not data.get('username') or not data.get('email') or not data.get('password'):
+        return jsonify({'message': 'Dados incompletos'}), 400
+    
+    if User.query.filter_by(email=data.get('email')).first():
+        return jsonify({'message': 'Email já cadastrado'}), 409
+    
+    hashed_pw = bcrypt.generate_password_hash(data.get('password')).decode('utf-8')
+    user = User(username=data.get('username'), email=data.get('email'), password=hashed_pw)
+    db.session.add(user)
+    db.session.commit()
+    return jsonify({'message': 'Usuário criado com sucesso'}), 201
