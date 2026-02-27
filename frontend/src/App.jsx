@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import './App.css'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
@@ -6,12 +7,9 @@ import Profile from './pages/Profile'
 function App(){
   return(
     <BrowserRouter>
-    <div><nav>
-      <Link to="/login">Login</Link>
-      <Link to="/register">Cadastro</Link>
-      <Link to="/profile">Perfil</Link>
-      </nav>
+    <div>
       <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register/>} />
         <Route path="/profile" element={<Profile/>} />
